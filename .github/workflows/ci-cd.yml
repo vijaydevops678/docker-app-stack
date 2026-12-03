@@ -72,7 +72,8 @@ jobs:
           echo "OK: the app runs as uid 10001, not root"
           if docker compose exec -T app touch /app/x 2>/dev/null; then echo "FAIL: root filesystem is writable"; exit 1; fi
           echo "OK: the app's root filesystem is read-only"
-          if docker compose port db 5432 2>/dev/null | grep -q .; then echo "FAIL: database port is published"; exit 1; fi
+          published=$(docker port "$(docker compose ps -q db)")
+          if [ -n "$published" ]; then echo "FAIL: database port is published: $published"; exit 1; fi
           echo "OK: the database port is not published to the host"
           if docker compose exec -T db wget -q -T 3 -O /dev/null http://github.com 2>/dev/null; then echo "FAIL: database can reach the internet"; exit 1; fi
           echo "OK: the database network is internal (no internet)"
