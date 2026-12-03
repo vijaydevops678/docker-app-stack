@@ -2,14 +2,14 @@
 
 # ---------- Stage 1: install dependencies ----------
 # Build tools and pip caches stay in this stage and never reach the final image.
-FROM python:3.13-slim AS builder
+FROM python:3.15-slim AS builder
 
 WORKDIR /build
 COPY requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 # ---------- Stage 2: the runtime image ----------
-FROM python:3.13-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 ARG APP_VERSION=dev
 ENV PYTHONDONTWRITEBYTECODE=1 \
