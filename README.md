@@ -101,8 +101,8 @@ for i in 1 2 3 4 5 6; do curl -s localhost:8080/ ; echo; done     # after make s
 
 ```mermaid
 flowchart LR
-    P[push / PR] --> L[Lint<br>hadolint · shellcheck · ruff · compose config]
-    P --> T[Unit tests<br>pytest]
+    P[push / PR] --> L[Lint<br>hadolint · shellcheck · compose config]
+    P --> T[Python<br>ruff · pytest]
     L & T --> I[Integration<br>full stack · smoke tests · security checks · restart · scale to 3]
     L & T --> S[Trivy scan<br>fail on fixable CRITICAL]
     I & S --> G[Publish to GHCR<br>main branch only]

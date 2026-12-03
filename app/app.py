@@ -163,7 +163,7 @@ def create_app(store=None):
     def ready():
         try:
             store.ping()
-        except Exception as exc:  # any database problem means "not ready"
+        except Exception as exc:  # noqa: BLE001 - any database error means "not ready"
             log.warning("database not ready: %s", exc)
             return jsonify(status="unavailable", database="down"), 503
         return jsonify(status="ready", database="up")

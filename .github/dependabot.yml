@@ -14,6 +14,11 @@ updates:
     directory: /app
     schedule:
       interval: weekly
+    ignore:
+      # Move to a new Python version on purpose, after checking that every
+      # dependency supports it; still receive patch updates of the base image
+      - dependency-name: python
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /

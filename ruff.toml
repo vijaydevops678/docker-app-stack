@@ -1,0 +1,13 @@
+# Python lint rules, used by: ruff check app
+line-length = 100
+target-version = "py313"
+
+[lint]
+select = [
+  "E", "W",  # pycodestyle: style errors and warnings
+  "F",       # pyflakes: unused imports, undefined names
+  "I",       # import order
+  "B",       # bugbear: likely bugs
+  "UP",      # pyupgrade: modern Python syntax
+  "BLE",     # no blind "except Exception" without a stated reason
+]
