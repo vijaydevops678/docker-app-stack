@@ -1,0 +1,9 @@
+# Keep the build context (and the image) small and free of junk
+tests/
+requirements-dev.txt
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+*.md
