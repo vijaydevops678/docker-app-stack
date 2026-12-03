@@ -20,9 +20,12 @@ LABEL org.opencontainers.image.title="tasks-api" \
       org.opencontainers.image.description="Tasks API: Flask + PostgreSQL, production-style container" \
       org.opencontainers.image.version="${APP_VERSION}"
 
-# A dedicated user with no login shell and no home directory
+# A dedicated user with no login shell and no home directory.
+# pip is removed: the running app never installs anything, and pip's bundled
+# libraries were the only Python findings in the Trivy scan.
 RUN groupadd --system --gid 10001 app \
- && useradd --system --no-log-init --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+ && useradd --system --no-log-init --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app \
+ && python -m pip uninstall --yes pip
 
 COPY --from=builder /install /usr/local
 

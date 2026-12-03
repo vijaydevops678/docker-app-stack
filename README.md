@@ -37,6 +37,7 @@ flowchart LR
 | Practice | Where | Why |
 |---|---|---|
 | Multi-stage build | [`app/Dockerfile`](app/Dockerfile) | Build tools and caches stay out of the final image |
+| No package manager at runtime | `pip uninstall pip` in the final stage | Smaller attack surface; nothing can be installed in a running container |
 | Non-root user (uid 10001) | Dockerfile `USER`, `nginx-unprivileged` | A compromised process doesn't get root |
 | Read-only root filesystem | `read_only: true` + `tmpfs` | Attackers can't drop files into the container |
 | All Linux capabilities dropped | `cap_drop: [ALL]`, `no-new-privileges` | Least privilege |
